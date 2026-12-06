@@ -2,6 +2,12 @@
 
 석사학위논문에 사용한 실행 코드, 입력값, 594개 시나리오의 결과 및 실행기록을 보존한 **v1.0** 자료집이다. 2026년 10월 30일의 실험은 66개 면적 구성과 9개 계수 수준을 조합하였다. 논문의 숫자를 확인하려면 아래 CSV를 바로 열 수 있다.
 
+## 부록 E 독립형 면적배분 계산기
+
+[계산기 HTML 내려받기](https://raw.githubusercontent.com/latero92/thesis-lp-allocation/main/calculator/area-time.html) · [사용안내](calculator/사용안내.txt) · [입력·출력 예시 화면](calculator/synthetic-example.png)
+
+링크에 코드가 표시되면 페이지를 `area-time.html`로 저장한 뒤 Chrome 또는 Edge에서 엽니다. 설치나 인터넷 연결 없이 사용할 수 있습니다. 계산기는 사용자가 입력한 값으로 동작하며, 아래 v1.0 실험 코드와 594개 시나리오 결과는 그대로 보존되어 있습니다.
+
 ## 논문에서 자료 찾기
 
 | 논문 항목 | 찾아볼 자료 |
