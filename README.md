@@ -6,7 +6,9 @@
 
 [계산기 HTML 내려받기](https://raw.githubusercontent.com/latero92/thesis-lp-allocation/main/calculator/area-time.html) · [사용안내](calculator/사용안내.txt) · [입력·출력 예시 화면](calculator/synthetic-example.png)
 
-HTML 파일을 `area-time.html`로 저장한 뒤 Chrome 또는 Edge에서 엽니다. 면적 배분 계산기는 입력한 편성에 대해 최소 완료시간과 수단별 담당면적·작업시간을 표시합니다. 논문의 594개 시나리오 원자료와 실행기록은 [v1.0 실험자료](https://github.com/latero92/thesis-lp-allocation/releases/tag/v1.0)에서 확인할 수 있습니다.
+면적 배분 계산기는 지형별 탐지대상 면적과 수단별 탐지능력을 바탕으로 인간 탐지조와 무인지상체계의 작업면적 배분안을 검토하는 참고도구입니다. 결과표는 탐지조 한 조와 장비 한 대를 각각 한 행에 표시합니다. 각 행에서 양호·제한·고제한지형의 담당면적(m²), 담당면적 합계(m²), 해당 수단의 예상 작업시간(h)을 확인할 수 있습니다. 전체 완료시간은 입력한 조건에서 마지막 수단이 작업을 마치기까지 걸리는 최소시간입니다.
+
+HTML 파일을 `area-time.html`로 저장한 뒤 Chrome 또는 Edge에서 엽니다. 논문의 594개 시나리오 원자료와 실행기록은 [v1.0 실험자료](https://github.com/latero92/thesis-lp-allocation/releases/tag/v1.0)에서 확인할 수 있습니다.
 
 ## 논문에서 자료 찾기
 
@@ -15,7 +17,7 @@ HTML 파일을 `area-time.html`로 저장한 뒤 Chrome 또는 Edge에서 엽니
 | 부록 B의 모형 구현 및 실험코드 | [원실행 코드](executed/run_experiment.py) |
 | 표 4-3의 배분방식별 완료시간 | [시나리오 결과](results/scenario_results.csv). `T_equal_h`, `T_proportional_h`, `T_optimal_h`가 각각 균등·능력비례·최적배분의 전체 완료시간이다. |
 | 표 4-14~4-16 및 표 C-2·C-3의 수단별 배분 | [수단별 결과](results/unit_results.csv)의 최적배분(`optimal`) 기록 |
-| 표 D-1의 면적 배분 계산기 입출력 | [사용안내](calculator/사용안내.txt) |
+| 표 D-1의 면적 배분 계산기 출력 예시 | [예시 화면](calculator/synthetic-example.png) · [사용안내](calculator/사용안내.txt) |
 | 표 E-1의 실행환경 및 실행 횟수 | [실행 명세](logs/run_manifest.public.json), [최적화 해법 호출기록](logs/solver_calls.csv) |
 | 표 E-2의 수치 점검 | [요약기록](results/summary.json)의 `max_residuals`에 표의 최대 잔차가 저장되어 있다. [개별 점검기록](results/numerical_checks.csv)은 시나리오와 배분방식별 값을 담는다. |
 

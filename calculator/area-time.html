@@ -8,26 +8,26 @@
 <title>면적 배분 계산기</title>
 <style>
 :root{--ink:#172b36;--muted:#50636c;--teal:#006c66;--rule:#c8d6d6;--pale:#edf5f3;--paper:#fff;--error:#963e28}
-*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:16px/1.58 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1090px;margin:auto;padding:40px 26px 50px}header{border-top:5px solid var(--teal);padding:25px 0 19px}h1{font-size:clamp(28px,4vw,43px);line-height:1.18;letter-spacing:-.055em;margin:7px 0 12px}h2{font-size:22px;letter-spacing:-.04em;margin:0}h3{font-size:17px;margin:18px 0 9px}p{margin:5px 0 12px}small,.help{font-size:14px;color:var(--muted)}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.06em;color:var(--teal)}section{background:var(--paper);padding:22px 24px;margin-bottom:15px;border:1px solid var(--rule);border-radius:12px}.topline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px}.badge{font-size:14px;font-weight:650;color:var(--teal);background:var(--pale);padding:4px 11px;border-radius:14px}.area-form{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;margin:15px 0 8px}.area-form label{font-size:14px;font-weight:650}.area-form input{width:100%;margin-top:4px}.mode{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.mode label{cursor:pointer;font-size:14px}.mode input{accent-color:var(--teal)}input[type=number],input[type=text]{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid #9caeb2;border-radius:5px;background:#fff;min-width:0}.resources input[type=number]{width:100%;min-width:57px}.resources input[type=text]{width:100%;min-width:96px}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #167eae;outline-offset:2px}input[readonly]{color:#51636c;background:#eef2f2}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:7px 0 9px}caption{text-align:left;font-weight:700}th,td{text-align:right;border-bottom:1px solid #d9e1e2;padding:8px 6px;vertical-align:middle;white-space:nowrap}th{text-align:right;background:#f1f5f5;font-weight:650}th:first-child,td:first-child{text-align:left}.resources{min-width:720px}.resources th{line-height:1.35}.resources th:nth-child(1){width:8%}.resources th:nth-child(2){width:17%}.resources th:nth-child(3){width:9%}.resources th:nth-child(4){width:18%}.resources th:nth-child(n+5):nth-child(-n+7){width:12%}.resources td:nth-child(2){text-align:left}.resource-kind{font-size:13px;color:var(--teal);font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}button{font:inherit;font-size:14px;font-weight:650;border:1px solid #95a9ad;border-radius:6px;padding:7px 13px;color:var(--ink);background:#fff;cursor:pointer}button:hover{background:#f0f5f5}button.primary{background:var(--teal);color:white;border:1px solid var(--teal);padding:10px 23px;font-size:16px}button.primary:hover{background:#00554f}.remove{font-size:13px;padding:6px 8px}#notice{padding:10px 14px;background:var(--pale);border-left:3px solid var(--teal);margin-top:13px;font-size:15px}#notice.error{background:#fff1e9;color:#803224;border-color:var(--error)}.metrics{margin:12px 0;display:flex;flex-wrap:wrap;gap:5px 21px;font-size:14px;color:var(--muted)}.metrics b{color:var(--ink)}details{margin:13px 0}summary{cursor:pointer;font-weight:700}.detail-table{min-width:560px}.detail-table tfoot td{background:#f3f6f6;font-weight:700}.footnote{margin-top:13px}#results[hidden]{display:none}footer{color:var(--muted);font-size:13px;margin-top:15px}noscript{display:block;background:#fff1e9;padding:12px}.print-only{display:none}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:16px/1.58 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1090px;margin:auto;padding:40px 26px 50px}header{border-top:5px solid var(--teal);padding:25px 0 19px}h1{font-size:clamp(28px,4vw,43px);line-height:1.18;letter-spacing:-.055em;margin:7px 0 12px}h2{font-size:22px;letter-spacing:-.04em;margin:0}h3{font-size:17px;margin:18px 0 9px}p{margin:5px 0 12px}small,.help{font-size:14px;color:var(--muted)}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.06em;color:var(--teal)}section{background:var(--paper);padding:22px 24px;margin-bottom:15px;border:1px solid var(--rule);border-radius:12px}.topline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px}.badge{font-size:14px;font-weight:650;color:var(--teal);background:var(--pale);padding:4px 11px;border-radius:14px}.area-form{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;margin:15px 0 8px}.area-form label{font-size:14px;font-weight:650}.area-form input{width:100%;margin-top:4px}.mode{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.mode label{cursor:pointer;font-size:14px}.mode input{accent-color:var(--teal)}input[type=number],input[type=text]{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid #9caeb2;border-radius:5px;background:#fff;min-width:0}.resources input[type=number]{width:100%;min-width:57px}.resources input[type=text]{width:100%;min-width:96px}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #167eae;outline-offset:2px}input[readonly]{color:#51636c;background:#eef2f2}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:7px 0 9px}caption{text-align:left;font-weight:700}th,td{text-align:right;border-bottom:1px solid #d9e1e2;padding:8px 6px;vertical-align:middle;white-space:nowrap}th{text-align:right;background:#f1f5f5;font-weight:650}th:first-child,td:first-child{text-align:left}.resources{min-width:720px}.resources th{line-height:1.35}.resources th:nth-child(1){width:8%}.resources th:nth-child(2){width:17%}.resources th:nth-child(3){width:9%}.resources th:nth-child(4){width:18%}.resources th:nth-child(n+5):nth-child(-n+7){width:12%}.resources td:nth-child(2){text-align:left}.resource-kind{font-size:13px;color:var(--teal);font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}button{font:inherit;font-size:14px;font-weight:650;border:1px solid #95a9ad;border-radius:6px;padding:7px 13px;color:var(--ink);background:#fff;cursor:pointer}button:hover{background:#f0f5f5}button.primary{background:var(--teal);color:white;border:1px solid var(--teal);padding:10px 23px;font-size:16px}button.primary:hover{background:#00554f}.remove{font-size:13px;padding:6px 8px}#notice{padding:10px 14px;background:var(--pale);border-left:3px solid var(--teal);margin-top:13px;font-size:15px}#notice.error{background:#fff1e9;color:#803224;border-color:var(--error)}.result-time{margin:12px 0}.result-time strong{margin-left:5px}details{margin:13px 0}summary{cursor:pointer;font-weight:700}.detail-table{min-width:560px}.detail-table tfoot td{background:#f3f6f6;font-weight:700}.footnote{margin-top:13px}#results[hidden]{display:none}footer{color:var(--muted);font-size:13px;margin-top:15px}noscript{display:block;background:#fff1e9;padding:12px}.print-only{display:none}
 @media(max-width:700px){main{padding:18px 10px 36px}section{padding:15px 12px}.area-form{grid-template-columns:1fr 1fr}.resources{min-width:680px}}
 @media print{main{max-width:none;padding:0}body{background:white;font-size:11pt}header{padding:9px 0}.actions,.remove,.no-print{display:none!important}section{break-inside:avoid;margin-bottom:8px;padding:10px;border-radius:0}h1{font-size:23pt}.scroll{overflow:visible}.resources,.detail-table{min-width:0}tr{break-inside:avoid}.resources th:last-child,.resources td:last-child{display:none}details{display:block}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-only{display:block}}
 </style></head>
 <body><main>
-<header><div class="eyebrow">부록 D</div><h1>면적 배분 계산기</h1><p>세 지형의 면적과 편성을 입력하면 수단별 담당면적과 작업시간, 구역 전체의 최소 완료시간을 확인할 수 있습니다.</p></header>
+<header><div class="eyebrow">부록 D</div><h1>면적 배분 계산기</h1><p>인간 탐지조와 무인지상체계의 지형별 담당면적과 예상 작업시간을 확인하는 참고도구입니다. 논문에 없는 조건도 세 지형의 면적·비율, 탐지수단의 수량과 능력을 직접 입력해 살펴볼 수 있습니다.</p></header>
 <noscript>계산하려면 브라우저에서 이 파일의 자바스크립트 실행을 허용하세요.</noscript>
-<section><div class="topline"><h2>1. 조사 면적</h2><span class="badge">오프라인 계산</span></div>
+<section><div class="topline"><h2>1. 지형별 탐지대상 면적</h2><span class="badge">오프라인 계산</span></div>
 <p class="help">비율 입력 시 세 지형의 합은 100%여야 합니다. 면적 입력 시 총면적은 자동으로 합산합니다.</p>
 <div class="mode"><label><input type="radio" name="mode" value="pct" checked> 비율로 입력 (%)</label><label><input type="radio" name="mode" value="area"> 면적으로 입력 (m²)</label></div><div class="area-form"><label>총면적 (m²)<input type="number" id="area" min="0" step="any" value="10000"></label>
 <label>양호 <span class="area-unit">(%)</span><input id="a0" type="number" min="0" step="any" placeholder="직접 입력"></label>
 <label>제한 <span class="area-unit">(%)</span><input id="a1" type="number" min="0" step="any" placeholder="직접 입력"></label>
 <label>고제한 <span class="area-unit">(%)</span><input id="a2" type="number" min="0" step="any" placeholder="직접 입력"></label></div></section>
-<section><h2>2. 인력과 장비</h2><p class="help">기준 처리량은 한 팀 또는 한 대가 한 시간에 조사하는 면적입니다. 지형별 계수를 곱해 적용합니다. 계수 0은 해당 지형을 배정할 수 없다는 뜻입니다. 같은 행에 여러 단위를 입력하면 각각 독립된 자원으로 계산합니다.</p>
+<section><h2>2. 탐지수단과 지형별 계수</h2><p class="help">기준 처리량은 인력 한 팀 또는 장비 한 대가 한 시간에 탐지하는 면적입니다. 지형별 계수를 곱해 적용합니다. 계수 0은 해당 지형을 배정할 수 없다는 뜻입니다. 같은 행에 여러 단위를 입력하면 각각 독립된 수단으로 계산합니다.</p>
 <div class="scroll"><table class="resources"><thead><tr><th scope="col">구분</th><th scope="col">이름</th><th scope="col">수량</th><th scope="col">기준 처리량<br>(m²/h)</th><th scope="col">양호<br>계수</th><th scope="col">제한<br>계수</th><th scope="col">고제한<br>계수</th><th scope="col"><span class="no-print">편집</span></th></tr></thead><tbody id="resource-rows"></tbody></table></div>
 <div class="actions"><button id="add-h" type="button">+ 인력 추가</button><button id="add-u" type="button">+ 장비 추가</button></div>
 <details><summary>시작값과 모형의 가정</summary><p class="help">연구 입력 설정의 총면적은 10,000 m²이고 인력·장비의 기준 처리량은 각각 199.584 및 648 m²/h입니다. 인력의 지형별 계수는 1, 0.91, 0.65입니다. 장비의 시작 계수는 1, 0.50, 0입니다. 제한지형의 0.50은 연구에서 사용한 0.10~0.90의 아홉 수준 중 가운데 값이며 직접 바꿀 수 있습니다.</p>
 <p class="help">모든 자원은 동시에 시작하며, 한 자원이 여러 지형을 맡으면 각 지형의 작업시간을 합산합니다. 면적을 연속적으로 나눌 수 있고 같은 면적은 한 번만 배정합니다. 이동·대기·작업 순서·교대·안전 조건은 계산에 포함하지 않습니다. 입력값은 현장 성능을 보증하지 않습니다.</p></details>
 <div class="actions"><button id="go" type="button" class="primary">최소 완료시간 계산</button></div><div id="notice" role="status" aria-live="polite">세 지형의 면적 또는 비율을 입력한 뒤 계산하세요. 면적이 없는 지형은 0으로 입력하세요.</div></section>
-<section id="results" hidden aria-label="계산 결과"><div class="topline"><h2>3. 계산 결과</h2><button id="print" class="no-print" type="button">결과 인쇄</button></div><div id="output"></div></section>
+<section id="results" hidden aria-label="면적 배분 결과"><div class="topline"><h2>3. 면적 배분 결과</h2><button id="print" class="no-print" type="button">결과 인쇄</button></div><div id="output"></div></section>
 <footer>계산은 현재 브라우저에서만 이루어집니다. 입력값을 서버로 보내거나 저장하지 않으며, 파일을 다시 열면 시작값으로 돌아갑니다.</footer>
 </main>
 <script id="engine">
@@ -92,10 +92,12 @@ function fmt(x){return (x>0&&x<.001)||(x>1e12)?x.toExponential(3):formatter.form
 function el(tag,text,cls){const a=document.createElement(tag);if(text!==undefined)a.textContent=text;if(cls)a.className=cls;return a;}
 function msg(s,err=false){$("notice").textContent=s;$("notice").classList.toggle("error",err);}
 function dirty(){if(!$("results").hidden){$("results").hidden=true;$("output").replaceChildren();}msg("현재 입력값으로 결과를 보려면 계산 버튼을 누르세요.");}
-function add(kind,name){
-  const label=kind==="h"?"인력":"장비",d=defaults[kind],tr=el("tr"),id=++seq;tr.dataset.kind=kind;tr.append(el("td",label,"resource-kind"));
-  const auto=()=>{const names=Array.from(body.querySelectorAll('[data-field="name"]'),v=>v.value);let i=1;while(names.includes(label+" "+i))i++;return label+" "+i;};
-  for(const [key,value,caption] of [["name",name||auto(),"이름"],["count",1,"수량"],["base",d.base,"기준 처리량"],...d.k.map((v,j)=>["k"+j,v,kinds[j]+" 계수"])]){
+function defaultName(kind,number){return kind==="h"?"인간 탐지 "+number+"조":number===1?"무인지상체계 U":"무인지상체계 "+number+"호기";}
+function add(kind){
+  const label=kind==="h"?"인력":"장비",d=defaults[kind],tr=el("tr"),id=++seq;tr.append(el("td",label,"resource-kind"));
+  const names=Array.from(body.querySelectorAll('[data-field="name"]'),v=>v.value);
+  let index=1;while(names.includes(defaultName(kind,index)))index++;
+  for(const [key,value,caption] of [["name",defaultName(kind,index),"이름"],["count",1,"수량"],["base",d.base,"기준 처리량"],...d.k.map((v,j)=>["k"+j,v,kinds[j]+" 계수"])]){
     const td=el("td"),input=el("input");input.type=key==="name"?"text":"number";if(key==="name")input.maxLength=60;else{input.min="0";input.step=key==="count"?"1":"any";}input.value=value;input.dataset.field=key;input.setAttribute("aria-label",label+" 입력행 "+id+" "+caption);td.append(input);tr.append(td);
   }
   const td=el("td"),button=el("button","삭제","remove");button.type="button";button.setAttribute("aria-label",label+" 입력행 "+id+" 삭제");button.addEventListener("click",()=>{tr.remove();dirty();});td.append(button);tr.append(td);body.append(tr);return tr;
@@ -117,13 +119,17 @@ function units(){
     const field=k=>row.querySelector('[data-field="'+k+'"]'),label=(i+1)+"번째 행 ",count=num(field("count"),label+"수량");
     if(!Number.isSafeInteger(count))throw Error(label+"수량은 0 이상의 정수여야 합니다.");
     if(!count)continue;
-    const kind=row.dataset.kind,name=field("name").value.trim();if(!name)throw Error(label+"자원 이름을 입력하세요.");
+    const name=field("name").value.trim();if(!name)throw Error(label+"자원 이름을 입력하세요.");
     const base=num(field("base"),label+"기준 처리량");if(!(base>0))throw Error(label+"기준 처리량이 0보다 커야 합니다. 미사용 자원은 수량을 0으로 두세요.");
     const rates=kinds.map((t,j)=>base*num(field("k"+j),label+t+" 계수"));
     if(out.length+count>150)throw Error("브라우저에서 한 번에 계산할 수 있는 자원은 150단위까지입니다. 수량과 단위 구분을 확인하세요.");
-    for(let t=1;t<=count;t++)out.push({kind,name:count===1?name:name+" · "+t,rate:rates});
+    for(let t=1;t<=count;t++)out.push({name:count===1?name:name+" · "+t,inputRow:i+1,rate:rates});
   }
-  if(!out.length)throw Error("수량이 1 이상인 인력이나 장비를 한 개 이상 입력하세요.");return out;
+  if(!out.length)throw Error("수량이 1 이상인 인력이나 장비를 한 개 이상 입력하세요.");
+  const uses=new Map();
+  for(const u of out)uses.set(u.name,(uses.get(u.name)||0)+1);
+  for(const u of out)if(uses.get(u.name)>1)u.name+=" (입력 "+u.inputRow+"행)";
+  return out;
 }
 function sumAreas(){if(mode!=="area")return;const complete=areaEls.every(e=>e.value!==""&&Number.isFinite(e.valueAsNumber)&&e.valueAsNumber>=0);$("area").value=complete?Number(areaEls.reduce((s,e)=>s+e.valueAsNumber,0).toPrecision(14)):"";}
 function changeMode(next){
@@ -134,18 +140,18 @@ function changeMode(next){
   else{areaEls.forEach(e=>e.value="");$("area").value=mode==="pct"&&oldTotal>0?oldTotal:(mode==="pct"?10000:"");}
   sumAreas();dirty();if(!vals)msg("입력 방식을 바꿨습니다. 새 단위에 맞춰 세 지형의 값을 입력하세요.");
 }
-function metric(parent,label,value){const s=el("span");s.append(el("b",value)," "+label);parent.append(s);}
 function display(areas,res){
   const out=$("output");
   out.replaceChildren();
-  const met=el("div",undefined,"metrics");metric(met,"최소 완료시간",fmt(res.T)+" h");
-  const human=res.units.reduce((s,u,i)=>s+(u.kind==="h"?res.loads[i]:0),0);metric(met,"인력 작업시간 합계",fmt(human)+" 팀·h");out.append(met);
   const scroll=el("div",undefined,"scroll"),table=el("table",undefined,"detail-table"),head=table.createTHead().insertRow(),tb=table.createTBody();
-  for(const h of ["자원",...kinds.map(t=>t+" (m²)"),"합계 (m²)","작업시간 (h)"]){const t=el("th",h);t.scope="col";head.append(t);}
+  for(const h of ["탐지수단",...kinds.map(t=>t+" (m²)"),"면적 합계 (m²)","누적 작업시간 (h)"]){const t=el("th",h);t.scope="col";head.append(t);}
   for(let i=0;i<res.units.length;i++){const tr=tb.insertRow(),row=res.allocation[i];tr.append(el("td",res.units[i].name),...row.map(v=>el("td",fmt(v))),el("td",fmt(row.reduce((a,b)=>a+b,0))),el("td",fmt(res.loads[i])));}
   const foot=table.createTFoot().insertRow();foot.append(el("td","배분 면적 합계"),...areas.map((_,j)=>el("td",fmt(res.allocation.reduce((s,row)=>s+row[j],0)))),el("td",fmt(res.allocation.flat().reduce((s,x)=>s+x,0))),el("td","—"));
   scroll.append(table);out.append(scroll);
-  out.append(el("p","표의 작업시간은 자원별 시간이며, 그중 가장 긴 시간이 완료시간입니다. 인력 작업시간 합계는 모든 인력 팀의 작업시간을 더한 값입니다. 같은 최소시간을 만드는 배분이 여러 개일 때에는 그중 한 해를 표시합니다. 면적은 표시할 때만 반올림하므로 표의 합에 끝자리 차이가 생길 수 있습니다.","help footnote"));$("results").hidden=false;
+  const time=el("p","구역 전체 예상 완료시간(최소 T) ","result-time");
+  time.append(el("strong",fmt(res.T)+" h"));
+  out.append(time);
+  out.append(el("p","표의 작업시간은 수단별 누적 작업시간이며, 그중 가장 긴 시간이 전체 완료시간입니다. 같은 최소시간을 만드는 배분이 여러 개일 때에는 그중 한 해를 표시합니다. 면적은 표시할 때만 반올림하므로 표의 합에 끝자리 차이가 생길 수 있습니다.","help footnote"));$("results").hidden=false;
 }
 function run(){
   try{
@@ -165,5 +171,5 @@ document.addEventListener("input",e=>{if(e.target.type==="radio")return;sumAreas
 $("add-h").addEventListener("click",()=>{const r=add("h");dirty();r.querySelector("input").focus();});
 $("add-u").addEventListener("click",()=>{const r=add("u");dirty();r.querySelector("input").focus();});
 $("go").addEventListener("click",run);$("print").addEventListener("click",()=>window.print());
-["인력 1","인력 2","인력 3"].forEach(n=>add("h",n));add("u","장비 1");
+for(let i=0;i<3;i++)add("h");add("u");
 </script></body></html>
