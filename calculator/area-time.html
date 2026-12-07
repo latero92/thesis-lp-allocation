@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>면적 배분과 완료시간 계산기</title>
+<title>면적 배분 계산기</title>
 <style>
-:root{--ink:#172b36;--muted:#50636c;--teal:#006c66;--blue:#44659a;--rule:#c8d6d6;--pale:#edf5f3;--paper:#fff;--error:#963e28}
-*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:16px/1.58 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1090px;margin:auto;padding:40px 26px 50px}header{border-top:5px solid var(--teal);padding:25px 0 19px}h1{font-size:clamp(28px,4vw,43px);line-height:1.18;letter-spacing:-.055em;margin:7px 0 12px}h2{font-size:22px;letter-spacing:-.04em;margin:0}h3{font-size:17px;margin:18px 0 9px}p{margin:5px 0 12px}small,.help{font-size:14px;color:var(--muted)}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.06em;color:var(--teal)}section{background:var(--paper);padding:22px 24px;margin-bottom:15px;border:1px solid var(--rule);border-radius:12px}.topline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px}.badge{font-size:14px;font-weight:650;color:var(--teal);background:var(--pale);padding:4px 11px;border-radius:14px}.area-form{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;margin:15px 0 8px}.area-form label{font-size:14px;font-weight:650}.area-form input{width:100%;margin-top:4px}.mode{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.mode label{cursor:pointer;font-size:14px}.mode input{accent-color:var(--teal)}input[type=number],input[type=text]{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid #9caeb2;border-radius:5px;background:#fff;min-width:0}.resources input[type=number]{width:100%;min-width:57px}.resources input[type=text]{width:100%;min-width:96px}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #167eae;outline-offset:2px}input[readonly]{color:#51636c;background:#eef2f2}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:7px 0 9px}caption{text-align:left;font-weight:700}th,td{text-align:right;border-bottom:1px solid #d9e1e2;padding:8px 6px;vertical-align:middle;white-space:nowrap}th{text-align:right;background:#f1f5f5;font-weight:650}th:first-child,td:first-child{text-align:left}.resources{min-width:720px}.resources th{line-height:1.35}.resources th:nth-child(1){width:8%}.resources th:nth-child(2){width:17%}.resources th:nth-child(3){width:9%}.resources th:nth-child(4){width:18%}.resources th:nth-child(n+5):nth-child(-n+7){width:12%}.resources td:nth-child(2){text-align:left}.resource-kind{font-size:13px;color:var(--teal);font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}button{font:inherit;font-size:14px;font-weight:650;border:1px solid #95a9ad;border-radius:6px;padding:7px 13px;color:var(--ink);background:#fff;cursor:pointer}button:hover{background:#f0f5f5}button.primary{background:var(--teal);color:white;border:1px solid var(--teal);padding:10px 23px;font-size:16px}button.primary:hover{background:#00554f}.remove{font-size:13px;padding:6px 8px}#notice{padding:10px 14px;background:var(--pale);border-left:3px solid var(--teal);margin-top:13px;font-size:15px}#notice.error{background:#fff1e9;color:#803224;border-color:var(--error)}.charts{margin:10px 0 15px;display:grid;gap:7px}.bar-row{display:grid;grid-template-columns:100px 1fr minmax(86px,auto);gap:10px;align-items:center;font-size:14px}.bartrack{height:12px;background:#e8edef;border-radius:3px;overflow:hidden}.bar{height:100%;background:var(--blue)}.bar.teal{background:var(--teal)}.time{font-variant-numeric:tabular-nums;text-align:right}.finding{margin:12px 0;color:var(--teal);font-weight:700}.metrics{display:flex;flex-wrap:wrap;gap:5px 21px;font-size:14px;color:var(--muted)}.metrics b{color:var(--ink)}details{margin:13px 0}summary{cursor:pointer;font-weight:700}.detail-table{min-width:560px}.detail-table tfoot td{background:#f3f6f6;font-weight:700}.footnote{margin-top:13px}#results[hidden]{display:none}footer{color:var(--muted);font-size:13px;margin-top:15px}noscript{display:block;background:#fff1e9;padding:12px}.print-only{display:none}
-@media(max-width:700px){main{padding:18px 10px 36px}section{padding:15px 12px}.area-form{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:85px 1fr auto;gap:6px}.resources{min-width:680px}}
-@media print{main{max-width:none;padding:0}body{background:white;font-size:11pt}header{padding:9px 0}.actions,.remove,.no-print{display:none!important}section{break-inside:avoid;margin-bottom:8px;padding:10px;border-radius:0}h1{font-size:23pt}.scroll{overflow:visible}.resources,.detail-table{min-width:0}tr{break-inside:avoid}.resources th:last-child,.resources td:last-child{display:none}details{display:block}.bartrack,.bar,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-only{display:block}}
+:root{--ink:#172b36;--muted:#50636c;--teal:#006c66;--rule:#c8d6d6;--pale:#edf5f3;--paper:#fff;--error:#963e28}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:16px/1.58 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1090px;margin:auto;padding:40px 26px 50px}header{border-top:5px solid var(--teal);padding:25px 0 19px}h1{font-size:clamp(28px,4vw,43px);line-height:1.18;letter-spacing:-.055em;margin:7px 0 12px}h2{font-size:22px;letter-spacing:-.04em;margin:0}h3{font-size:17px;margin:18px 0 9px}p{margin:5px 0 12px}small,.help{font-size:14px;color:var(--muted)}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.06em;color:var(--teal)}section{background:var(--paper);padding:22px 24px;margin-bottom:15px;border:1px solid var(--rule);border-radius:12px}.topline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px}.badge{font-size:14px;font-weight:650;color:var(--teal);background:var(--pale);padding:4px 11px;border-radius:14px}.area-form{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;margin:15px 0 8px}.area-form label{font-size:14px;font-weight:650}.area-form input{width:100%;margin-top:4px}.mode{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.mode label{cursor:pointer;font-size:14px}.mode input{accent-color:var(--teal)}input[type=number],input[type=text]{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid #9caeb2;border-radius:5px;background:#fff;min-width:0}.resources input[type=number]{width:100%;min-width:57px}.resources input[type=text]{width:100%;min-width:96px}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #167eae;outline-offset:2px}input[readonly]{color:#51636c;background:#eef2f2}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:7px 0 9px}caption{text-align:left;font-weight:700}th,td{text-align:right;border-bottom:1px solid #d9e1e2;padding:8px 6px;vertical-align:middle;white-space:nowrap}th{text-align:right;background:#f1f5f5;font-weight:650}th:first-child,td:first-child{text-align:left}.resources{min-width:720px}.resources th{line-height:1.35}.resources th:nth-child(1){width:8%}.resources th:nth-child(2){width:17%}.resources th:nth-child(3){width:9%}.resources th:nth-child(4){width:18%}.resources th:nth-child(n+5):nth-child(-n+7){width:12%}.resources td:nth-child(2){text-align:left}.resource-kind{font-size:13px;color:var(--teal);font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}button{font:inherit;font-size:14px;font-weight:650;border:1px solid #95a9ad;border-radius:6px;padding:7px 13px;color:var(--ink);background:#fff;cursor:pointer}button:hover{background:#f0f5f5}button.primary{background:var(--teal);color:white;border:1px solid var(--teal);padding:10px 23px;font-size:16px}button.primary:hover{background:#00554f}.remove{font-size:13px;padding:6px 8px}#notice{padding:10px 14px;background:var(--pale);border-left:3px solid var(--teal);margin-top:13px;font-size:15px}#notice.error{background:#fff1e9;color:#803224;border-color:var(--error)}.metrics{margin:12px 0;display:flex;flex-wrap:wrap;gap:5px 21px;font-size:14px;color:var(--muted)}.metrics b{color:var(--ink)}details{margin:13px 0}summary{cursor:pointer;font-weight:700}.detail-table{min-width:560px}.detail-table tfoot td{background:#f3f6f6;font-weight:700}.footnote{margin-top:13px}#results[hidden]{display:none}footer{color:var(--muted);font-size:13px;margin-top:15px}noscript{display:block;background:#fff1e9;padding:12px}.print-only{display:none}
+@media(max-width:700px){main{padding:18px 10px 36px}section{padding:15px 12px}.area-form{grid-template-columns:1fr 1fr}.resources{min-width:680px}}
+@media print{main{max-width:none;padding:0}body{background:white;font-size:11pt}header{padding:9px 0}.actions,.remove,.no-print{display:none!important}section{break-inside:avoid;margin-bottom:8px;padding:10px;border-radius:0}h1{font-size:23pt}.scroll{overflow:visible}.resources,.detail-table{min-width:0}tr{break-inside:avoid}.resources th:last-child,.resources td:last-child{display:none}details{display:block}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.print-only{display:block}}
 </style></head>
 <body><main>
-<header><div class="eyebrow">연구 부록 E · 독립 계산 도구</div><h1>면적 배분과 완료시간 계산기</h1><p>세 지형의 조사 면적을 입력하면 인력만 사용하는 경우와 장비를 함께 사용하는 경우의 최소 완료시간을 비교합니다.</p></header>
+<header><div class="eyebrow">부록 D</div><h1>면적 배분 계산기</h1><p>세 지형의 면적과 편성을 입력하면 수단별 담당면적과 작업시간, 구역 전체의 최소 완료시간을 확인할 수 있습니다.</p></header>
 <noscript>계산하려면 브라우저에서 이 파일의 자바스크립트 실행을 허용하세요.</noscript>
 <section><div class="topline"><h2>1. 조사 면적</h2><span class="badge">오프라인 계산</span></div>
 <p class="help">비율 입력 시 세 지형의 합은 100%여야 합니다. 면적 입력 시 총면적은 자동으로 합산합니다.</p>
@@ -135,32 +135,35 @@ function changeMode(next){
   sumAreas();dirty();if(!vals)msg("입력 방식을 바꿨습니다. 새 단위에 맞춰 세 지형의 값을 입력하세요.");
 }
 function metric(parent,label,value){const s=el("span");s.append(el("b",value)," "+label);parent.append(s);}
-function detail(out,title,res,areas,expand){
-  const d=el("details");d.open=expand;d.append(el("summary",title+" · 면적 배분과 작업시간"));
-  if(!res.ok){d.append(el("p","계산 불가 · "+res.reason));out.append(d);return;}
+function display(areas,res){
+  const out=$("output");
+  out.replaceChildren();
   const met=el("div",undefined,"metrics");metric(met,"최소 완료시간",fmt(res.T)+" h");
-  const human=res.units.reduce((s,u,i)=>s+(u.kind==="h"?res.loads[i]:0),0);metric(met,"인력 작업시간 합계",fmt(human)+" 팀·h");d.append(met);
+  const human=res.units.reduce((s,u,i)=>s+(u.kind==="h"?res.loads[i]:0),0);metric(met,"인력 작업시간 합계",fmt(human)+" 팀·h");out.append(met);
   const scroll=el("div",undefined,"scroll"),table=el("table",undefined,"detail-table"),head=table.createTHead().insertRow(),tb=table.createTBody();
   for(const h of ["자원",...kinds.map(t=>t+" (m²)"),"합계 (m²)","작업시간 (h)"]){const t=el("th",h);t.scope="col";head.append(t);}
   for(let i=0;i<res.units.length;i++){const tr=tb.insertRow(),row=res.allocation[i];tr.append(el("td",res.units[i].name),...row.map(v=>el("td",fmt(v))),el("td",fmt(row.reduce((a,b)=>a+b,0))),el("td",fmt(res.loads[i])));}
   const foot=table.createTFoot().insertRow();foot.append(el("td","배분 면적 합계"),...areas.map((_,j)=>el("td",fmt(res.allocation.reduce((s,row)=>s+row[j],0)))),el("td",fmt(res.allocation.flat().reduce((s,x)=>s+x,0))),el("td","—"));
-  scroll.append(table);d.append(scroll);out.append(d);
-}
-function display(areas,base,both,hasU){
-  const out=$("output");out.replaceChildren();const chart=el("div",undefined,"charts");const max=Math.max(base.ok?base.T:0,both.ok?both.T:0);
-  const title=hasU?"인력·장비 구성":"현재 구성";
-  [[base,"인력만",false],[both,title,true]].forEach(([res,name,teal])=>{const row=el("div",undefined,"bar-row"),track=el("div",undefined,"bartrack"),bar=el("div",undefined,"bar"+(teal?" teal":""));bar.style.width=res.ok?Math.max(0,Math.min(100,100*res.T/max))+"%":"0";track.append(bar);row.append(el("span",name),track,el("span",res.ok?fmt(res.T)+" h":"계산 불가","time"));chart.append(row);});out.append(chart);
-  if(base.ok&&both.ok){const diff=Math.max(0,base.T-both.T);out.append(el("p",hasU?"인력만 사용할 때보다 "+fmt(diff)+" h ("+fmt(100*diff/base.T)+"%) 단축됩니다.":"장비 수량이 0이므로 두 구성의 완료시간이 같습니다.","finding"));}
-  else if(!base.ok)out.append(el("p","인력만 사용하는 구성은 계산할 수 없습니다. "+base.reason,"help"));
-  detail(out,title,both,areas,true);detail(out,"인력만",base,areas,false);
+  scroll.append(table);out.append(scroll);
   out.append(el("p","표의 작업시간은 자원별 시간이며, 그중 가장 긴 시간이 완료시간입니다. 인력 작업시간 합계는 모든 인력 팀의 작업시간을 더한 값입니다. 같은 최소시간을 만드는 배분이 여러 개일 때에는 그중 한 해를 표시합니다. 면적은 표시할 때만 반올림하므로 표의 합에 끝자리 차이가 생길 수 있습니다.","help footnote"));$("results").hidden=false;
 }
-function run(){try{const areas=areaValues(),us=units(),hu=us.filter(u=>u.kind==="h"),hasU=hu.length!==us.length;const both=AreaTime.solve(areas,us),base=hasU?AreaTime.solve(areas,hu):both;display(areas,base,both,hasU);msg(both.ok?"입력한 세 지형의 배분 합계와 자원별 작업시간을 확인했습니다.":"현재 구성에서 전체 면적을 배분할 수 없습니다. "+both.reason,!both.ok);}catch(e){$("results").hidden=true;$("output").replaceChildren();msg(e.message||"입력값을 확인하세요.",true);}}
+function run(){
+  try{
+    const areas=areaValues();
+    const result=AreaTime.solve(areas,units());
+    if(!result.ok)throw Error("현재 구성에서 전체 면적을 배분할 수 없습니다. "+result.reason);
+    display(areas,result);
+    msg("입력한 세 지형의 배분 합계와 자원별 작업시간을 확인했습니다.");
+  }catch(e){
+    $("results").hidden=true;
+    $("output").replaceChildren();
+    msg(e.message||"입력값을 확인하세요.",true);
+  }
+}
 document.querySelectorAll('input[name="mode"]').forEach(e=>e.addEventListener("change",()=>changeMode(e.value)));
 document.addEventListener("input",e=>{if(e.target.type==="radio")return;sumAreas();dirty();});
 $("add-h").addEventListener("click",()=>{const r=add("h");dirty();r.querySelector("input").focus();});
 $("add-u").addEventListener("click",()=>{const r=add("u");dirty();r.querySelector("input").focus();});
 $("go").addEventListener("click",run);$("print").addEventListener("click",()=>window.print());
-let openState=[];window.addEventListener("beforeprint",()=>{openState=Array.from($("output").querySelectorAll("details"),d=>[d,d.open]);openState.forEach(([d])=>d.open=true);});window.addEventListener("afterprint",()=>openState.forEach(([d,v])=>d.open=v));
 ["인력 1","인력 2","인력 3"].forEach(n=>add("h",n));add("u","장비 1");
 </script></body></html>
